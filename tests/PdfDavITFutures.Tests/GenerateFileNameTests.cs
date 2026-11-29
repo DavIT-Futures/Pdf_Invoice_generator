@@ -29,5 +29,13 @@ namespace PdfDavITFutures.Tests
             var res = PdfHelpers.GenerateFileName(date, company);
             Assert.Equal(expected, res);
         }
+
+        [Fact]
+        public void GenerateFileName_UnknownCompanyEnumValue_ReturnsDefaultFallbackFilename()
+        {
+            var date = new DateTime(2026, 4, 7);
+            var res = PdfHelpers.GenerateFileName(date, (Company)999);
+            Assert.Equal("2026-04-07 - invoice.pdf", res);
+        }
     }
 }
