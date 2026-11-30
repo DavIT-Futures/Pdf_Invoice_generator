@@ -48,5 +48,20 @@ namespace PdfDavITFutures.Tests
             Assert.Equal(168, svc.NumberOfHours);
             Assert.Equal(26880m, svc.Value);
         }
+
+        [Fact]
+        public void Tyrecheck_SetsFlatValueDirectly_WithoutMultiplyingDaysOrHours()
+        {
+            var doi = new DateTime(2023, 5, 1);
+            var deadline = doi.AddDays(30);
+            var svc = new PdfService(doi, deadline, "4250.50", "20", "160", Company.Tyrecheck, Currency.EUR, PaymentType.Single, "INV-7", "Consulting");
+            Assert.Equal(4250.50m, svc.Value);
+            Assert.Equal(0m, svc.PerDay);
+            Assert.Equal(0m, svc.PerHour);
+            Assert.Equal(0, svc.NumberOfDays);
+            Assert.Equal(0, svc.NumberOfHours);
+            Assert.Equal("INV-7", svc.TxtInvoiceNo);
+            Assert.Equal("Consulting", svc.ServiceName);
+        }
     }
 }
