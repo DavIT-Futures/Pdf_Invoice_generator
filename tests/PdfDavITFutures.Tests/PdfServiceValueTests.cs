@@ -63,5 +63,19 @@ namespace PdfDavITFutures.Tests
             Assert.Equal("INV-7", svc.TxtInvoiceNo);
             Assert.Equal("Consulting", svc.ServiceName);
         }
+
+        [Fact]
+        public void NullCompany_DefaultsToTyrecheck_AndRespectsDailyPaymentType()
+        {
+            var doi = new DateTime(2024, 3, 15);
+            var deadline = doi.AddDays(14);
+            var svc = new PdfService(doi, deadline, "400", "5", "40", null, Currency.EUR, PaymentType.Daily, "INV-9", "Architecture");
+            Assert.Equal(Company.Tyrecheck, svc.Company);
+            Assert.Equal(400m, svc.PerDay);
+            Assert.Equal(5, svc.NumberOfDays);
+            Assert.Equal(2000m, svc.Value);
+            Assert.Equal(0m, svc.PerHour);
+            Assert.Equal(0, svc.NumberOfHours);
+        }
     }
 }
