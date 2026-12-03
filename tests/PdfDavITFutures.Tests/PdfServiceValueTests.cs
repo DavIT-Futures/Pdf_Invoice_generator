@@ -77,5 +77,20 @@ namespace PdfDavITFutures.Tests
             Assert.Equal(0m, svc.PerHour);
             Assert.Equal(0, svc.NumberOfHours);
         }
+
+        [Fact]
+        public void Coltech_OverridesHourlyPaymentType_AndComputesDailyValue()
+        {
+            var doi = new DateTime(2024, 6, 1);
+            var deadline = doi.AddDays(30);
+            var svc = new PdfService(doi, deadline, "500", "18", "144", Company.Coltech, Currency.GBP, PaymentType.Hourly, "INV-10", "DevOps");
+            Assert.Equal(Company.Coltech, svc.Company);
+            Assert.Equal(Currency.GBP, svc.Currency);
+            Assert.Equal(500m, svc.PerDay);
+            Assert.Equal(18, svc.NumberOfDays);
+            Assert.Equal(9000m, svc.Value);
+            Assert.Equal(0m, svc.PerHour);
+            Assert.Equal(0, svc.NumberOfHours);
+        }
     }
 }
